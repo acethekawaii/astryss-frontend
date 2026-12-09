@@ -97,7 +97,7 @@ export default function StardustFeature() {
             animate={controls}
             className="mt-6 max-w-lg md:mt-12 leading-relaxed"
           >
-            One shared unmoderated canvas. No filters, no judgment—every pixel goes live for everyone to see.
+            One shared unmoderated canvas. No filters, no judgment. Every pixel goes live for everyone to see.
           </motion.p>
 
           <motion.div

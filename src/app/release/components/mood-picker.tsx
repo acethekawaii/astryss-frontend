@@ -36,7 +36,7 @@ export default function MoodPicker({ isDisabled }: { isDisabled: boolean }) {
           <FormItem className="gap-1.5">
             <p className="text-xs leading-4">
               <span id={labelId} className="text-sm font-bold">How does this feel?</span>{" "}
-              <span className="opacity-60">Optional — leave it blank if no label fits.</span>
+              <span className="opacity-60">Optional. Leave it blank if none of these fit.</span>
             </p>
             <ToggleGroup
               aria-labelledby={labelId}

@@ -32,5 +32,5 @@ export const DEFAULT_ENTRY_VALUES: CreateEntryInput = {
   avatar: undefined,
   type: "release",
   emotion: undefined,
-  variants: ["halloween"],
+  variants: ["ho ho ho"],
 };

@@ -10,6 +10,7 @@ import ReactQueryProvider from "@/shared/providers/react-query-provider";
 import PageViewTracker from "@/app/site-stats/components/page-view-tracker";
 import Header from "@/shared/components/navigation-menu";
 import Footer from "@/shared/components/footer";
+import { santaHatSeasonScript } from "@/shared/lib/santa-hat-season";
 // import Footer from "@/shared/components/footer";
 
 const spaceGrotesk = Space_Grotesk({
@@ -50,7 +51,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en"> 
+    <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: santaHatSeasonScript }} />
+      </head>
       <body className={`${jetbrains.className} ${spaceGrotesk.className} ${interTight.variable} relative isolate antialiased`}>
         <ReactQueryProvider>
           <Header />

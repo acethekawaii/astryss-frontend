@@ -18,7 +18,7 @@ async function submitPlacement(cell: Cell, color: number): Promise<PlacementOutc
 
   const retried = await placePixel(await renewSessionToken(token), cell, color)
   return retried.kind === 'unauthorized'
-    ? { kind: 'failed', message: 'Your anonymous session was rejected. Reload the page and try again.' }
+    ? { kind: 'failed', message: 'Session expired. Reload and try again.' }
     : retried
 }
 
@@ -49,7 +49,7 @@ export function usePlacePixel(board: BoardModel) {
         startCooldown(outcome.remainingMs)
         toast.add({
           type: 'warning',
-          title: 'Still cooling down. Your next pixel unlocks when the timer ends.',
+          title: 'Still cooling down. Wait for the timer.',
         })
       } else if (outcome.kind === 'failed') {
         toast.add({ type: 'error', title: outcome.message })

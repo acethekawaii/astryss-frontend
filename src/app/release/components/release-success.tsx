@@ -32,7 +32,7 @@ export default function ReleaseSuccess({ entryId, headingRef, revealDelay, onWri
 
       <div>
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">It&apos;s out there.</h2>
-        <p className="mt-1 opacity-70">You&apos;re not carrying it alone.</p>
+        <p className="mt-1 opacity-70">You can close the tab now.</p>
       </div>
 
       <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">

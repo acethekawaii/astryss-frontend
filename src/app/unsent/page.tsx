@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   keywords: ["astryss", "freedom wall", "anonymous messages", "the unsent project", "post secrets online philippines"],
   openGraph: {
     title: "",
-    description: "A collection of text messages that never reached their ddestination.",
+    description: "A collection of text messages that never reached their destination.",
     images: [""]
   },
   twitter: {

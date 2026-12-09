@@ -11,6 +11,7 @@ import WordCounterBox from '@/app/release/components/word-counter-box';
 import { RELEASES_FEED_PATH } from '@/app/release/constants/release.constants';
 import Typewriter from '@/components/fancy/text/typewriter';
 import { buttonVariants } from '@/components/ui/button';
+import WordmarkSantaHat, { preloadWordmarkSantaHat } from '@/shared/components/wordmark-santa-hat';
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ReleasePage() {
+  preloadWordmarkSantaHat();
   const entries = await getEntries(6, undefined, "release");
 
   return (
@@ -39,7 +41,10 @@ export default async function ReleasePage() {
 
       <section className="release-stage main-container">
         <div className="release-hero flex flex-col items-center gap-3 text-center lg:items-start lg:gap-5 lg:text-left">
-          <h1 className="text-4xl font-bold text-[#fff4dc] sm:text-5xl lg:text-7xl">astryss*</h1>
+          <h1 className="relative text-4xl font-bold text-[#fff4dc] sm:text-5xl lg:text-7xl">
+            astryss*
+            <WordmarkSantaHat />
+          </h1>
 
           <p className="max-w-md rotate-2 border-4 border-black bg-secondary-background px-4 py-2 text-xs leading-5 text-foreground sm:text-sm lg:max-w-lg lg:px-6 lg:py-4 lg:text-base lg:leading-7">
             <span>

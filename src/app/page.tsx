@@ -10,13 +10,12 @@ import { buttonVariants } from "@/components/ui/button";
 import Timeline from "@/app/components/timeline";
 import StardustFeature from "@/app/components/stardust-feature";
 import SiteVisits from "@/app/site-stats/components/site-visits";
-import Astronaut from "@/assets/astronaut.png";
-import AboutHero from "@/assets/about-hero-bg.png";
 import RandomLetterSwapForward from "@/components/fancy/text/random-letter-swap-forward-anim";
+import HeroAstronaut from "@/app/components/hero-astronaut";
 
 export const metadata: Metadata = {
   title: "Home - astryss*",
-  description: "astryss* is an anonymous freedom wall where thoughts, emotions, and unspoken feelings are released into the stars. No profiles. No judgment. Just honesty.",
+  description: "An anonymous wall. Write something and leave it there. No account.",
   keywords: ["astryss", "anonymous sharing", "freedom wall philippines app", "star themed website", "space themed website", "anonymous freedom wall website", "anonywall", "acethekawaii"]
 };
 
@@ -32,12 +31,12 @@ export default function Home() {
           className="inline-flex items-center gap-2 bg-accent text-main px-6 py-4 rotate-4 hover:rotate-0"
         >
           <Image src="/assets/star-icon.png" alt="" width={32} height={32} className="size-8 -my-1" />
-          Version 2.1
+          Version 2.2
         </motion.div>
 
         <div className="md:flex items-center">
           <div className="w-full md:w-1/2">
-            <motion.h1 
+            <motion.h1
               className="text-6xl md:text-9xl mt-6 text-accent font-black"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -55,7 +54,7 @@ export default function Home() {
             >
               <Card className="bg-main mt-6 md:mt-12">
                 <CardContent className="leading-relaxed">
-                  Send your feelings to the stars — a place for your thoughts to live. The stars are listening.
+                  For the things you've always wanted to say but never did.
                 </CardContent>
               </Card>
             </motion.div>
@@ -67,7 +66,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.60 }}
             >
-              Share your thoughts anonymously and without judgement with a community that listens. No judgments, no profiles — just pure, honest feelings floating among the stars.
+              Astryss is a place to anonymously share your thoughts, feelings, and unsent messages. Write your own, read what others left behind, or place a pixel on Stardust, a canvas everyone draws on together.
             </motion.p>
 
             <motion.div
@@ -99,50 +98,22 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.90 }}
             >
-              ✨ No accounts required. 100% Free. Zero ads. Forever.
+              Always anonymous, no accounts required. Always free. No ads.
             </motion.p>
           </div>
 
-          <div className="w-full h-full mt-6 md:mt-0 md:w-2/3 relative flex items-center justify-end">
+          {/* On phones he spans the screen, out past the container's padding. */}
+          <div className="-mx-4 mt-4 flex justify-center md:mx-0 md:mt-0 md:w-2/3">
+            {/* The artboard is mostly transparent margin around him, so the box is sized for the
+                whole canvas; it sits in its own column and overlaps nothing clickable. */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0}}
+              className="w-full max-w-150"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.90, ease: "easeOut" }}
             >
-              <Image
-                src={AboutHero}
-                className="w-full rounded-base"
-                width={600} 
-                height={400} 
-                alt="About Hero Background" 
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{
-                opacity: 1,
-                y: [0, -20, 0],
-                x: [0, 10, 0],
-                rotate: [0, 5, 0, -5, 0],
-              }}
-              viewport={{ once: true }}
-              transition={{
-                opacity: { duration: 0.5, delay: 1.05, ease: "easeOut" },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                x: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-                rotate: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-              }}
-              className="absolute inset-x-0 mx-auto w-2/3"
-            >
-              <Image 
-                src={Astronaut}
-                className="w-full h-auto"
-                width={400} 
-                height={225} 
-                alt="Astronaut holding star" 
-              />
+              <HeroAstronaut />
             </motion.div>
           </div>
         </div>

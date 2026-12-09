@@ -103,10 +103,11 @@ export async function placePixel(token: string, cell: Cell, color: number): Prom
     case 401:
       return { kind: 'unauthorized' }
     case 400:
-      return { kind: 'failed', message: 'That pixel or color was rejected. Pick again and retry.' }
+      return { kind: 'failed', message: 'That spot or color was refused. Pick again.' }
     case 503:
       return { kind: 'failed', message: 'The board is not ready yet. Try again in a moment.' }
     default:
-      return { kind: 'failed', message: `Placing failed (error ${response.status}). Try again.` }
+      console.error("[stardust] Placing a pixel failed", response.status)
+      return { kind: 'failed', message: "Couldn't place that pixel. Try again." }
   }
 }

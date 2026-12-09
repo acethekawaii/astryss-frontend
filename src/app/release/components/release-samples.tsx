@@ -13,7 +13,7 @@ export default function ReleaseSample({ initialEntries }: { initialEntries: Entr
   }
 
   if (error) {
-    return <div>Error: {error.message}</div>
+    return <div>{error.message}</div>
   }
 
   return (

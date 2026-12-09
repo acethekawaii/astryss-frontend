@@ -1,15 +1,41 @@
-import { buttonVariants } from "@/components/ui/button";
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SiFacebook, SiX } from "@icons-pack/react-simple-icons";
 
+import { getEntries } from "@/app/entries/api/entries.api";
+import { buttonVariants } from "@/components/ui/button";
+
+function useReleasedTotal() {
+  const { data } = useQuery({
+    queryKey: ["entries", "release", "total"],
+    queryFn: () => getEntries(1, undefined, "release"),
+    staleTime: 60_000,
+  });
+  const total = data?.meta.total;
+  return typeof total === "number" ? total : null;
+}
+
+function releasedCountLine(total: number) {
+  const count = total.toLocaleString("en-US");
+  return total === 1 ? `${count} message is already up.` : `${count} messages are already up.`;
+}
+
 export default function Footer() {
+  const releasedTotal = useReleasedTotal();
+
   return (
     <footer className="bg-accent mt-12 md:mt-54">
       <div className="main-container md:pt-40 py-6 w-full  relative ">
         <div className="md:absolute md:-top-36 md:left-1/2 md:-translate-x-1/2 inline-block border-accent border-4 bg-main px-8 py-8 space-y-5">
           <h1 className="md:text-6xl font-black">Ready to share?</h1>
-          <p className="leading-relaxed opacity-75">You're not alone. Hundreds of voices are already whispering their stories into the stars — and yours might be the one someone needs tonight.</p>
+          <p className="leading-relaxed opacity-75">
+            Write it if you need it out of your head.
+            {releasedTotal !== null ? ` ${releasedCountLine(releasedTotal)} ` : " "}
+            Someone else might read yours later.
+          </p>
           <Link
             href="/release"
             className={buttonVariants({ variant: "neutral", className: "cursor-pointer" })}

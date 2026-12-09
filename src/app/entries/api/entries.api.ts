@@ -36,19 +36,20 @@ export async function getEntries(
     const response = await fetch(url, { cache: "no-store" });
 
     if (!response.ok) {
-      throw new Error(`API Error: ${response.status} ${response.statusText}`);
+      console.error("Fetch error:", response.status, response.statusText);
+      throw new Error("The entries feed is down. Try again in a bit.");
     }
 
     const data: EntriesResponse = await response.json();
 
     return data;
   } catch (error) {
-    if (error instanceof Error) {
-      console.error('Fetch error:', error.message);
+    if (error instanceof Error && error.message === "The entries feed is down. Try again in a bit.") {
       throw error;
     }
-    
-    throw new Error('An unexpected error occurred while fetching entries');
+
+    console.error("Fetch error:", error);
+    throw new Error("Couldn't load the entries. Refresh and try again.");
   }
 }
 
@@ -95,8 +96,9 @@ export async function createEntry(
   });
 
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(error.message || "Failed to create entry");
+    const error = await response.json().catch(() => null);
+    const message = typeof error?.message === "string" ? error.message : "";
+    throw new Error(message || "The stars didn't catch that. Try again.");
   }
 
   return response.json();
@@ -121,11 +123,7 @@ export async function getEntry(id: string): Promise<Entry | null> {
 
     return data.data;
   } catch (error) {
-    if (error instanceof Error) {
-      console.error('Fetch error:', error.message);
-      throw error;
-    }
-    
-    throw new Error('An unexpected error occurred while fetching entry');
+    console.error("Fetch error:", error);
+    throw new Error("Couldn't load this entry.");
   }
 }

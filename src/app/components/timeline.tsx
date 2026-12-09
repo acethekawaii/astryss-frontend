@@ -15,11 +15,11 @@ const timelineData = [
   },
   { 
     year: 2025, 
-    content: "Development of version 2 began — We rebuilt everything from the ground up. Astryss was born." 
+    content: "Version 2 started. The old site was rebuilt, and Astryss was born." 
   },
   { 
     year: 2026, 
-    content: "Astryss goes live. Not as a product, but as a place where unspoken things are finally allowed to glow." 
+    content: "Astryss went live. Stardust was born the same year, one shared pixel board anyone can draw on." 
   },
 ]
 

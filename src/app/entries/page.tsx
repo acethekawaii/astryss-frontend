@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Entries - astryss*",
-  description: "Browse all public entries created accross the platform.",
+  description: "Everything released so far.",
   keywords: ["astryss", "freedom wall entries", "astryss entries", "public confessions", "anonymous pinoy confession", "write anonymously online"]
 };
 
@@ -28,7 +28,7 @@ export default async function EntriesPage() {
         <Card className="inline-flex px-8 mx-auto mt-8 bg-chart-3">
           <h1 className="text-xl md:text-6xl text-center font-normal">RELEASED MESSAGES</h1>
         </Card>
-        <p className="mt-4 md:text-xl font-normal">Anonymous thoughts and feelings from the community</p>
+        <p className="mt-4 md:text-xl font-normal">What people released.</p>
         <div className="mt-8 inline-flex items-center gap-2 bg-accent text-main px-6 py-4 rotate-2 hover:rotate-0 transition-all cursor-pointer">
           Found {entries.meta.total} Messages 
         </div>

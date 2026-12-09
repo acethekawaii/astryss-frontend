@@ -1,0 +1,69 @@
+/*
+ * The Santa hat on the homepage astronaut's helmet. Like the wordmark's, it shows only while
+ * santaHatSeasonScript sets --santa-hat-display; out of season it has no box.
+ *
+ * Lengths are in units of the 600 × 560 artboard. The astronaut's box has the artboard's aspect ratio
+ * and the art fills it, so a share of the box is the same share of the artboard at any size. The
+ * hat's brim spans 4%-76% of the artwork's width and its lower edge sits at 89% of its height; the
+ * middle of that edge is the point placed on the helmet.
+ */
+.astronaut-hat {
+  display: var(--santa-hat-display, none);
+  position: absolute;
+  /* The brim's middle on the helmet, with his head at rest. */
+  left: calc(265 / 600 * 100%);
+  top: calc(89 / 560 * 100%);
+  width: calc(245 / 600 * 100%);
+  /*
+   * His head turns with his gaze (gazeX and gazeY run 0 to 1, with 0.5 at rest): 12 units either side
+   * and 8 up or down. A translate's percentages are of the hat itself, 245 × 189.3 units.
+   */
+  translate:
+    calc(-40% + (var(--gaze-x, 0.5) - 0.5) * 24 / 245 * 100%)
+    calc(-89% + (var(--gaze-y, 0.5) - 0.5) * 16 / 189.3 * 100%);
+  rotate: -14deg;
+  transform-origin: 40% 89%;
+  pointer-events: none;
+  user-select: none;
+  /* On once he has loaded, fading in as he does. */
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.astronaut-hat[data-worn] {
+  opacity: 1;
+}
+
+/* Flying, reading and bouncing carry his head away: the hat comes off quickly, and back as he settles. */
+.astronaut-hat[data-worn][data-posing] {
+  opacity: 0;
+  transition-duration: 120ms;
+  transition-timing-function: ease-in;
+}
+
+/*
+ * Below md he sits under the text, so the hat gets room of its own above him: 20% of his width covers
+ * it with his head turned up. Beside the text, from md up, there is room already.
+ */
+.astronaut-hat-room {
+  display: var(--santa-hat-display, none);
+  padding-top: 20%;
+}
+
+@media (width >= 48rem) {
+  .astronaut-hat-room {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* He holds still at rest, and so does the hat. */
+  .astronaut-hat {
+    translate: -40% -89%;
+    transition: none;
+  }
+
+  .astronaut-hat[data-worn][data-posing] {
+    opacity: 1;
+  }
+}

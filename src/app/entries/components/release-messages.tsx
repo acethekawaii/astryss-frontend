@@ -34,8 +34,7 @@ export default function ReleaseMessages({ initialEntries }: { initialEntries: En
   if (error) {
     return (
       <div className="text-center text-red-600 py-8">
-        <p className="font-bold">Error loading entries</p>
-        <p className="text-sm">{error.message}</p>
+        <p className="font-bold">{error.message}</p>
       </div>
     )
   }
@@ -108,7 +107,7 @@ export default function ReleaseMessages({ initialEntries }: { initialEntries: En
 
       {!hasNextPage && allEntries.length > 0 && (
         <div className="mt-8 text-center text-gray-500">
-          <p>You've reached the end! 🎉</p>
+          <p>That's everything so far.</p>
         </div>
       )}
     </section>

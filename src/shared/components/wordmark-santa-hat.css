@@ -1,0 +1,27 @@
+/*
+ * The Santa hat on the "a" of the "astryss*" wordmark. Every length is in em of the heading's font size,
+ * so the hat keeps its place on the "a" at each breakpoint's size.
+ *
+ * Glyph metrics of Space Grotesk Bold, in em: the line's baseline sits 0.346 below the middle of the
+ * line box ((ascent 0.984 - descent 0.292) / 2), and the "a" is 0.516 tall with its ink from 0.031 to
+ * 0.563 of its advance. The hat's brim spans 4%-76% of the artwork's width and its lower edge sits at
+ * 89% of its height.
+ */
+.wordmark-hat {
+  /*
+   * In season, santaHatSeasonScript sets --santa-hat-display to block before first paint. Out of
+   * season it is unset, so the hat has no box: it is not drawn and takes no part in layout.
+   */
+  display: var(--santa-hat-display, none);
+  position: absolute;
+  left: -0.1em;
+  /* Half the line box down to the middle, then up to the hat's top so the brim overlaps the "a". */
+  top: calc(0.5lh - 0.74em);
+  width: 0.95em;
+  max-width: none;
+  height: auto;
+  rotate: -12deg;
+  transform-origin: 40% 80%;
+  pointer-events: none;
+  user-select: none;
+}
